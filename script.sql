@@ -46,3 +46,20 @@ BEGIN
     RAISE NOTICE 'Quantidade dos alunos aprovados que estudam sozinhos são: %', v_quantidade;
 END;
 $$;
+
+--4
+DROP PROCEDURE IF EXISTS alunos_salario_estudo;
+
+CREATE OR REPLACE PROCEDURE alunos_salario_estudo()
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    alunos INT;
+BEGIN
+    SELECT COUNT(*) INTO alunos FROM students_performance WHERE salary = 5 AND prep_exam = 2;
+
+    RAISE NOTICE 'Alunos com salario acima de 410 que estudam: %', alunos;
+END;
+$$;
+
+CALL alunos_salario_estudo();
